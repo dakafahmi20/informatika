@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="hasil.css">
+<title>Hasil</title>
+
+<style>
+body { font-family: Arial; text-align: center; padding: 50px; }
+</style>
+</head>
+
+<body>
+<div>
+  <h2>Hasil Tes</h2>
+  <h3 id="output"></h3>
+</div>
+
+<script>
+let nama = localStorage.getItem("namaUser");
+let umur = localStorage.getItem("umurUser");
+let skor = JSON.parse(localStorage.getItem("skor"));
+
+let hasil = "";
+
+// LOGIKA BARU
+if (skor.visual > skor.auditori) {
+  hasil = "Visual";
+} else if (skor.auditori > skor.visual) {
+  hasil = "Auditori";
+} else {
+  hasil = "Kinestetik"; // jika seri
+}
+
+document.getElementById("output").innerText =
+  "Halo " + nama + " (" + umur + " tahun), gaya belajar kamu adalah: " + hasil;
+</script>
+
+</body>
+</html>
