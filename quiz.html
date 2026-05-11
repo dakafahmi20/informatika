@@ -2,85 +2,161 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<link rel="stylesheet" href="quiz.css">
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js" integrity="sha384-G/EV+4j2dNv+tEPo3++6LCgdCROaejBqfUeNjuKAiuXbjrxilcCdDz6ZAVfHWe1Y" crossorigin="anonymous"></script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Quiz</title>
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- CSS -->
+<link rel="stylesheet" href="quiz.css">
+
 </head>
 
 <body>
 
-<div>
-  <h3 id="progress"></h3>
-  <h2 id="pertanyaan"></h2>
-  <div class="button">
-    <button id="button" onclick="jawab('setuju')" type="button" class="btn btn-primary">SETUJU</button>
-    <button id="button" onclick="jawab('tidak')" type="button" class="btn btn-primary">TIDAK SETUJU</button>
-  </div>
+<!-- NAVBAR -->
+<nav class="navbar-custom">
+
+    <div class="logo">
+        Kelompok 5
+    </div>
+
+    <ul class="nav-links">
+
+        <li>
+            <a href="index.html">Home</a>
+        </li>
+
+        <li>
+            <a href="https://wa.me/6281234567890" target="_blank">Contact Us</a>
+        </li>
+
+    </ul>
+
+</nav>
+
+<!-- CARD QUIZ -->
+<div class="quiz-card">
+
+    <h3 id="progress"></h3>
+
+    <h2 id="pertanyaan"></h2>
+
+    <div class="button">
+
+        <button 
+            onclick="jawab('setuju')"
+            type="button"
+            class="btn btn-primary">
+
+            SETUJU
+
+        </button>
+
+        <button 
+            onclick="jawab('tidak')"
+            type="button"
+            class="btn btn-danger">
+
+            TIDAK SETUJU
+
+        </button>
+
+    </div>
+
 </div>
 
 <script>
+
 const pertanyaan = [
-  // VISUAL (1-5)
+
+  // VISUAL
   "Saya suka belajar dengan gambar dan warna",
   "Saya mudah memahami lewat grafik",
   "Saya suka mencatat dengan diagram",
   "Saya suka melihat video pembelajaran",
   "Saya mudah ingat dari apa yang saya lihat",
 
-  // AUDITORI (6-10)
+  // AUDITORI
   "Saya mudah memahami penjelasan guru",
   "Saya suka belajar dengan mendengarkan",
   "Saya suka diskusi",
   "Saya mudah ingat jika dijelaskan",
   "Saya suka menjelaskan ke orang lain"
+
 ];
 
-// mapping tipe
+// tipe soal
 const tipeSoal = {
+
   1: "visual",
   2: "visual",
   3: "visual",
   4: "visual",
   5: "visual",
+
   6: "auditori",
   7: "auditori",
   8: "auditori",
   9: "auditori",
   10: "auditori"
+
 };
 
 let index = 0;
 
+// skor
 let skor = {
   visual: 0,
   auditori: 0
 };
 
-function tampilkanSoal() {
-  document.getElementById("pertanyaan").innerText = pertanyaan[index];
-  document.getElementById("progress").innerText =
-    "Soal " + (index + 1) + " dari " + pertanyaan.length;
+// tampil soal
+function tampilkanSoal(){
+
+    document.getElementById("pertanyaan").innerText =
+        pertanyaan[index];
+
+    document.getElementById("progress").innerText =
+        "Soal " + (index + 1) + " dari " + pertanyaan.length;
 }
 
-function jawab(pilihan) {
-  if (pilihan === "setuju") {
-    let tipe = tipeSoal[index + 1];
-    skor[tipe]++;
-  }
+// jawab
+function jawab(pilihan){
 
-  index++;
+    if(pilihan === "setuju"){
 
-  if (index < pertanyaan.length) {
-    tampilkanSoal();
-  } else {
-    localStorage.setItem("skor", JSON.stringify(skor));
-    window.location.href = "hasil.html";
-  }
+        let tipe = tipeSoal[index + 1];
+
+        skor[tipe]++;
+    }
+
+    index++;
+
+    // lanjut soal
+    if(index < pertanyaan.length){
+
+        tampilkanSoal();
+
+    } else {
+
+        // simpan skor
+        localStorage.setItem(
+            "skor",
+            JSON.stringify(skor)
+        );
+
+        // pindah halaman
+        window.location.href = "hasil.html";
+    }
 }
 
+// tampil pertama
 tampilkanSoal();
+
 </script>
 
 </body>

@@ -2,38 +2,114 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<link rel="stylesheet" href="hasil.css">
-<title>Hasil</title>
 
-<style>
-body { font-family: Arial; text-align: center; padding: 50px; }
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Hasil Quiz</title>
+
+<!-- CSS -->
+<link rel="stylesheet" href="hasil.css">
+
 </head>
 
 <body>
-<div>
-  <h2>Hasil Tes</h2>
-  <h3 id="output"></h3>
+
+<!-- NAVBAR -->
+<nav class="navbar-custom">
+
+    <div class="logo">
+        Kelompok 5
+    </div>
+
+    <ul class="nav-links">
+
+        <li>
+            <a href="index.html">Home</a>
+        </li>
+
+        <li>
+            <a href="https://wa.me/6281234567890" target="_blank">Contact Us</a>
+        </li>
+
+    </ul>
+
+</nav>
+
+<!-- CARD HASIL -->
+<div class="hasil-card">
+
+    <h2>Hasil Tes</h2>
+
+    <h3 id="output"></h3>
+
+    <div id="linkHasil"></div>
+
 </div>
 
 <script>
+
 let nama = localStorage.getItem("namaUser");
 let umur = localStorage.getItem("umurUser");
+
 let skor = JSON.parse(localStorage.getItem("skor"));
 
 let hasil = "";
+let artikel = "";
+let video = "";
 
-// LOGIKA BARU
+// penentuan hasil
 if (skor.visual > skor.auditori) {
-  hasil = "Visual";
+
+    hasil = "Visual";
+
+    artikel =
+    "https://www.quipper.com/id/blog/quipper-campus/campus-life/gaya-belajar-visual/";
+
+    video =
+    "https://www.youtube.com/watch?v=XXHjGw9tE2k";
+
 } else if (skor.auditori > skor.visual) {
-  hasil = "Auditori";
+
+    hasil = "Auditori";
+
+    artikel =
+    "https://www.quipper.com/id/blog/info-guru/gaya-belajar-auditori/";
+
+    video =
+    "https://www.youtube.com/watch?v=LmTptaE5BYs";
+
 } else {
-  hasil = "Kinestetik"; // jika seri
+
+    hasil = "Kinestetik";
+
+    artikel =
+    "https://akupintar.id/info-pintar/-/blogs/begini-triknya-gaya-belajar-kinestetik-cobain-ya";
+
+    video =
+    "https://www.youtube.com/watch?v=tgLqKGJOC70";
 }
 
+// tampil hasil
 document.getElementById("output").innerText =
-  "Halo " + nama + " (" + umur + " tahun), gaya belajar kamu adalah: " + hasil;
+    "Halo " + nama + " (" + umur + " tahun), gaya belajar kamu adalah: " + hasil;
+
+// tampil link
+document.getElementById("linkHasil").innerHTML =
+
+`
+<div class="link-box">
+
+    <a href="${artikel}" target="_blank">
+        Baca Tips Belajar
+    </a>
+
+    <a href="${video}" target="_blank">
+        Tonton Video
+    </a>
+
+</div>
+`;
+
 </script>
 
 </body>

@@ -1,28 +1,217 @@
-body {
+/* RESET */
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* BODY */
+body{
+    font-family: Arial, sans-serif;
+
+    width: 100%;
+    height: 100vh;
+
+    overflow: hidden;
+
     background-image: url('bg.jpg');
     background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    position: relative;
+
+    padding-top: 80px;
 }
 
-div { 
-    color: white;
-    background-color: rgba(0, 0, 0, 0.5); 
+/* NAVBAR */
+.navbar-custom{
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+
+    padding: 15px 40px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    background: rgba(0,0,0,0.35);
+
     backdrop-filter: blur(10px);
-    font-family: Arial; 
-    text-align: center; 
-    margin: auto;
-    margin-top: 150px;
-    border-radius: 20px;
-    width: 800px;
+
+    z-index: 999;
+
+    animation: fadeIn 1s ease;
+}
+
+/* LOGO */
+.logo{
+    color: white;
+
+    font-size: 30px;
+    font-weight: bold;
+}
+
+/* MENU */
+.nav-links{
+    display: flex;
+
+    align-items: center;
+
+    gap: 35px;
+
+    list-style: none;
+}
+
+/* LINK */
+.nav-links a{
+    color: white;
+
+    text-decoration: none;
+
+    font-size: 22px;
+
+    font-weight: 500;
+
+    transition: 0.3s ease;
+}
+
+/* HOVER */
+.nav-links a:hover{
+    color: #4dabff;
+
+    transform: translateY(-2px);
+}
+
+/* CARD LOGIN */
+.login-card{
+    width: 500px;
+
     padding: 40px;
+
+    border-radius: 22px;
+
+    background: rgba(0,0,0,0.45);
+
+    backdrop-filter: blur(12px);
+
+    text-align: center;
+
+    color: white;
+
+    box-shadow: 0 0 25px rgba(0,0,0,0.35);
+
+    animation: fadeUp 1s ease;
 }
 
-input { 
-    padding: 10px; 
-    margin: 10px; 
+/* JUDUL */
+.login-card h1{
+    margin-bottom: 30px;
+
+    font-size: 42px;
+
+    animation: slideDown 1s ease;
 }
 
-button {
-    padding: 10px; 
-    margin: 10px; 
-    width: 460px;    
+/* INPUT */
+.login-card input{
+    width: 100%;
+
+    padding: 14px;
+
+    margin-bottom: 20px;
+
+    border: none;
+
+    border-radius: 12px;
+
+    outline: none;
+
+    font-size: 16px;
+
+    transition: 0.3s;
+}
+
+/* FOCUS INPUT */
+.login-card input:focus{
+    transform: scale(1.02);
+
+    box-shadow: 0 0 12px rgba(255,255,255,0.3);
+}
+
+/* BUTTON */
+.login-card button{
+    width: 100%;
+
+    height: 55px;
+
+    border: none;
+
+    border-radius: 14px;
+
+    background: linear-gradient(45deg, #0d6efd, #4dabff);
+
+    color: white;
+
+    font-size: 18px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.3s ease;
+}
+
+/* HOVER BUTTON */
+.login-card button:hover{
+    transform: scale(1.03);
+
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+}
+
+/* CLICK BUTTON */
+.login-card button:active{
+    transform: scale(0.96);
+}
+
+/* ANIMASI */
+@keyframes fadeIn{
+    from{
+        opacity: 0;
+    }
+
+    to{
+        opacity: 1;
+    }
+}
+
+@keyframes fadeUp{
+    from{
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideDown{
+    from{
+        opacity: 0;
+        transform: translateY(-40px);
+    }
+
+    to{
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
